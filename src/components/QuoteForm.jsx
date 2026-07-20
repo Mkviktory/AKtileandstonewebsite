@@ -69,63 +69,62 @@ export default function QuoteForm() {
   };
 
   const submit = async () => {
-    
-    if (!form.email.includes("@")) {
-  toast({
-    title: "Invalid email",
-    description: "Please enter a valid email address.",
-    variant: "destructive",
-  });
-  return;
-}
-    setSubmitting(true);
+  setSubmitting(true);
 
-    try {
-      const response = await fetch(
-        "https://formspree.io/f/mqerbppr",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-  name: form.name,
-  email: form.email,
-  phone: form.phone,
-  project_address: form.project_address,
-  project_type: form.project_type,
-  budget: form.budget,
-  timeline: form.timeline,
-  message: form.message,
-  _subject: "New AK Tile and Stone Quote Request",
-}),
-        }
-      );
+  try {
+    const payload = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      project_address: form.project_address,
+      project_type: form.project_type,
+      budget: budgetRef.current?.value || form.budget,
+      timeline: timelineRef.current?.value || form.timeline,
+      message: form.message,
 
-      if (!response.ok) {
-        throw new Error("Failed");
+      _subject: "New AK Tile and Stone Estimate Request",
+      _replyto: form.email,
+      _gotcha: "",
+    };
+
+    // Small delay to help avoid spam filtering
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    const response = await fetch(
+      "https://formspree.io/f/mqerbppr",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify(payload),
       }
+    );
 
-      setDone(true);
-
-      toast({
-        title: "Estimate request received!",
-        description:
-          "We will be in touch within one business day.",
-      });
-
-    } catch (error) {
-      toast({
-        title: "Something went wrong",
-        description:
-          "Please call us at (720) 839-3156.",
-        variant: "destructive",
-      });
-    } finally {
-      setSubmitting(false);
+    if (!response.ok) {
+      const error = await response.json();
+      console.log(error);
+      throw new Error("Form submission failed");
     }
-  };
+
+    setDone(true);
+
+    toast({
+      title: "Estimate request received!",
+      description: "We will be in touch within one business day.",
+    });
+
+  } catch (e) {
+    toast({
+      title: "Something went wrong",
+      description: "Please call us at (720) 839-3156.",
+      variant: "destructive",
+    });
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <section
