@@ -69,6 +69,15 @@ export default function QuoteForm() {
   };
 
   const submit = async () => {
+    
+    if (!form.email.includes("@")) {
+  toast({
+    title: "Invalid email",
+    description: "Please enter a valid email address.",
+    variant: "destructive",
+  });
+  return;
+}
     setSubmitting(true);
 
     try {
@@ -169,11 +178,13 @@ export default function QuoteForm() {
                 />
 
                 <input
-                  className="quote-input"
-                  placeholder="Email"
-                  value={form.email}
-                  onChange={(e)=>update("email",e.target.value)}
-                />
+  className="quote-input"
+  type="email"
+  required
+  placeholder="Email"
+  value={form.email}
+  onChange={(e)=>update("email", e.target.value.trim())}
+/>
               </div>
             )}
 
