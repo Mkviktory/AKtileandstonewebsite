@@ -80,7 +80,17 @@ export default function QuoteForm() {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify(form),
+          body: JSON.stringify({
+  name: form.name,
+  email: form.email,
+  phone: form.phone,
+  project_address: form.project_address,
+  project_type: form.project_type,
+  budget: form.budget,
+  timeline: form.timeline,
+  message: form.message,
+  _subject: "New AK Tile and Stone Quote Request",
+}),
         }
       );
 
