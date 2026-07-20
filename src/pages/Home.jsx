@@ -31,7 +31,6 @@ export default function Home() {
         <WhyChoose />
         <MaterialGuides />
         <Portfolio />
-        <InstagramFeed />
         <Process />
         <ServiceArea />
         <QuoteForm />
