@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import { ArrowRight, ArrowLeft, Check, Upload, Phone, Mail, MapPin, Clock, DollarSign } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
 import { useReveal } from '@/hooks/useReveal';
 
@@ -34,17 +33,9 @@ export default function QuoteForm() {
   };
 
   const handlePhotos = async (files) => {
-    const arr = Array.from(files).slice(0, 6);
-    const uploaded = [];
-    for (const file of arr) {
-      try {
-        const { file_url } = await base44.integrations.Core.UploadFile({ file });
-        uploaded.push(file_url);
-      } catch (e) { /* skip failed */ }
-    }
-    setPhotos((p) => [...p, ...arr]);
-    setForm((f) => ({ ...f, photo_urls: [...f.photo_urls, ...uploaded] }));
-  };
+  const arr = Array.from(files).slice(0, 6);
+  setPhotos((p) => [...p, ...arr]);
+};
 
   const submit = async () => {
     setSubmitting(true);
@@ -54,8 +45,15 @@ export default function QuoteForm() {
         budget: budgetRef.current?.value || form.budget,
         timeline: timelineRef.current?.value || form.timeline,
       };
-      await base44.entities.QuoteRequest.create(payload);
-      try { await base44.functions.invoke('notifyQuoteRequest', payload); } catch (_) { /* notification optional */ }
+    const response = await fetch("https://formspree.io/f/mqerbppr", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(payload),
+});
+
+if (!response.ok) throw new Error("Failed");
       setDone(true);
       toast({ title: 'Estimate request received!', description: 'We will be in touch within one business day.' });
     } catch (e) {
