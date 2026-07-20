@@ -38,18 +38,50 @@ export default function QuoteForm() {
 };
 
   const submit = async () => {
-    setSubmitting(true);
-    try {
-      const payload = {
-        ...form,
-        budget: budgetRef.current?.value || form.budget,
-        timeline: timelineRef.current?.value || form.timeline,
-      };
+  setSubmitting(true);
+
+  try {
+    const payload = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      project_address: form.project_address,
+      project_type: form.project_type,
+      budget: budgetRef.current?.value || form.budget,
+      timeline: timelineRef.current?.value || form.timeline,
+      message: form.message,
+    };
+
     const response = await fetch("https://formspree.io/f/mqerbppr", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-  },
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error("Form submission failed");
+    }
+
+    setDone(true);
+
+    toast({
+      title: "Estimate request received!",
+      description: "We will be in touch within one business day.",
+    });
+
+  } catch (e) {
+    toast({
+      title: "Something went wrong",
+      description: "Please call us at (720) 839-3156.",
+      variant: "destructive",
+    });
+  } finally {
+    setSubmitting(false);
+  }
+};
   body: JSON.stringify(payload),
 });
 
