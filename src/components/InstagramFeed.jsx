@@ -21,9 +21,6 @@ export default function InstagramFeed() {
   }, []);
 
   return (
-  <h1 className="text-white text-5xl">
-  INSTAGRAM TEST
-</h1>
     <section
       id="instagram"
       className="bg-basalt border-t border-white/5 py-24 sm:py-32"
@@ -34,6 +31,10 @@ export default function InstagramFeed() {
           inView ? "in-view" : ""
         }`}
       >
+        <h1 className="text-white text-5xl mb-8">
+          INSTAGRAM TEST
+        </h1>
+
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
           <div>
             <p className="font-display text-xs uppercase tracking-[0.3em] text-ochre mb-5 flex items-center gap-2">
@@ -55,7 +56,6 @@ export default function InstagramFeed() {
           </a>
         </div>
 
-        {/* Curator Instagram Feed */}
         <div id="curator-feed-default-feed-layout">
           <a
             href="https://curator.io"
