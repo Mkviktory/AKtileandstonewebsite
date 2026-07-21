@@ -1,8 +1,24 @@
+import { useEffect } from "react";
 import { Instagram, ExternalLink } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function InstagramFeed() {
   const { ref, inView } = useReveal();
+
+  useEffect(() => {
+    const script = document.createElement("script");
+
+    script.async = true;
+    script.charset = "UTF-8";
+    script.src =
+      "https://cdn.curator.io/published/d87bce02-5b9e-4c4b-9d80-43f9fe13ce49.js";
+
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   return (
     <section
@@ -36,20 +52,16 @@ export default function InstagramFeed() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-
-          <div className="aspect-square bg-card flex items-center justify-center text-fog/40">
-            Instagram Posts
-          </div>
-
-          <div className="aspect-square bg-card flex items-center justify-center text-fog/40">
-            Add your latest work
-          </div>
-
-          <div className="aspect-square bg-card flex items-center justify-center text-fog/40">
-            From Instagram
-          </div>
-
+        {/* Curator Instagram Feed */}
+        <div id="curator-feed-default-feed-layout">
+          <a
+            href="https://curator.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="crt-logo crt-tag"
+          >
+            Powered by Curator.io
+          </a>
         </div>
 
       </div>
