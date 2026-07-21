@@ -27,6 +27,7 @@ export default function Home() {
         <Hero />
         <About />
         <Stats />
+        <InstagramFeed />
         <Services />
         <WhyChoose />
         <MaterialGuides />
@@ -34,7 +35,6 @@ export default function Home() {
         <Process />
         <ServiceArea />
 <QuoteForm />
-<InstagramFeed />
 <FAQ />
 <Contact />
       </main>
