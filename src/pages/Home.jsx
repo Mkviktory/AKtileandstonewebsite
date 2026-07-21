@@ -33,9 +33,10 @@ export default function Home() {
         <Portfolio />
         <Process />
         <ServiceArea />
-        <QuoteForm />
-        <FAQ />
-        <Contact />
+<QuoteForm />
+<InstagramFeed />
+<FAQ />
+<Contact />
       </main>
       <Footer />
       <FloatingQuote />
