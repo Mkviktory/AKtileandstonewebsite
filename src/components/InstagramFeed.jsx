@@ -21,6 +21,9 @@ export default function InstagramFeed() {
   }, []);
 
   return (
+  <h1 className="text-white text-5xl">
+  INSTAGRAM TEST
+</h1>
     <section
       id="instagram"
       className="bg-basalt border-t border-white/5 py-24 sm:py-32"
