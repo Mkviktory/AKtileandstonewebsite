@@ -30,7 +30,7 @@ export default function InstagramFeed() {
         className={`max-w-7xl mx-auto px-5 sm:px-8 reveal ${
           inView ? "in-view" : ""
         }`}
-
+      >
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
           <div>
             <p className="font-display text-xs uppercase tracking-[0.3em] text-ochre mb-5 flex items-center gap-2">
